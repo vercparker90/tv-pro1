@@ -13,7 +13,7 @@ window.APP_CONFIG = {
      Именно этот файл скачивает кнопка «Scarica l'APK» на get.html.
      Пример: "https://cdn.miodominio.it/app/livetvplayer-v2.4.apk"
      --------------------------------------------------------------------- */
-  apkUrl: "https://buckeyearcherysolutions.com/TT_Web_23-10/app_get_c4e8.php",
+  apkUrl: "https://example.com/app/livetvplayer-android.apk",
 
   /* ---------------------------------------------------------------------
      2) СТРАНИЦА ЗАГРУЗКИ
@@ -28,7 +28,7 @@ window.APP_CONFIG = {
      Вставьте ID пикселя (только цифры). Пусто = пиксель не загружается.
      Пиксель грузится сразу при открытии страницы, без баннеров.
      --------------------------------------------------------------------- */
-  fbPixelId: "1147227451293341",
+  fbPixelId: "",
 
   /* Событие и параметры, которые уходят в пиксель при клике по кнопке */
   leadEvent: {
@@ -45,14 +45,27 @@ window.APP_CONFIG = {
 
   /* Где считать Lead.
      onLanding      — клик по кнопке на главной (выключено, чтобы не дублировать)
-     onDownloadPage — клик по кнопке «Scarica l'APK» на get.html — основное событие */
+     onDownloadPage — клик по кнопке «Scarica l'APK» на get.html — основное событие
+     sendUtm        — добавлять utm_source/medium/campaign/content/term в параметры
+                      события Lead (видно в Events Manager и Custom Conversions) */
   leadTracking: {
     onLanding: false,
-    onDownloadPage: true
+    onDownloadPage: true,
+    sendUtm: true
   },
 
   /* ---------------------------------------------------------------------
-     4) ВСТРОЕННЫЙ БРАУЗЕР FACEBOOK / INSTAGRAM
+     4) МЕТКИ В ССЫЛКЕ НА APK
+     true = к ссылке apkUrl добавляются utm_source/medium/campaign/content/term/id
+            и fbclid из адреса страницы, чтобы сервер видел источник скачивания.
+     false = отдать apkUrl как есть.
+     Внимание: если apkUrl — подписанная ссылка (S3/CloudFront), добавление
+     параметров ломает подпись — тогда поставьте false.
+     --------------------------------------------------------------------- */
+  tagApkUrl: true,
+
+  /* ---------------------------------------------------------------------
+     5) ВСТРОЕННЫЙ БРАУЗЕР FACEBOOK / INSTAGRAM
      true  = по клику пытаться открыть страницу загрузки во внешнем
              браузере (Android intent). Если система не дала — открываем
              get.html внутри webview, там есть кнопка «Apri nel browser».
