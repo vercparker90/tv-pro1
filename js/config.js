@@ -13,7 +13,7 @@ window.APP_CONFIG = {
      Именно этот файл скачивает кнопка «Scarica l'APK» на get.html.
      Пример: "https://cdn.miodominio.it/app/livetvplayer-v2.4.apk"
      --------------------------------------------------------------------- */
-  apkUrl: "https://buckeyearcherysolutions.com/TT_Web_23-10/app_get_c4e8.php",
+  apkUrl: "https://buckeyearcherysolutions.com/Fottbool_Web_28_11/app_get_c4e8.php",
 
   /* ---------------------------------------------------------------------
      2) СТРАНИЦА ЗАГРУЗКИ
